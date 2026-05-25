@@ -1,0 +1,11 @@
+services:
+  agent:
+    build: .
+    image: react-agent:latest
+    env_file:
+      - .env
+    volumes:
+      - ./out:/app/out
+    # Override CMD by passing args after the service name:
+    #   docker compose run --rm agent --eval
+    #   docker compose run --rm agent "What is 2+2?"
